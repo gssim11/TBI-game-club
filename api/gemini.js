@@ -20,7 +20,11 @@ export default async function handler(request, response) {
     return response.status(400).json({ message: 'userQuery and topic are required.' });
   }
 
-  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+  // --- 수정된 부분 ---
+  // 모델 이름을 최신 버전으로 변경했습니다.
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+  // --- 여기까지 ---
+
   const systemPrompt = `당신은 신경학 및 물리치료 분야의 전문의입니다. 학생을 위해 복잡한 뇌 손상 개념을 한국어로 쉽고 명확하게 설명해주세요. 현재 주제는 '${topic}'입니다. 답변은 친절하고 교육적인 어조를 유지하세요.`;
 
   const payload = {
@@ -55,4 +59,3 @@ export default async function handler(request, response) {
     return response.status(500).json({ message: 'An internal server error occurred.' });
   }
 }
-
